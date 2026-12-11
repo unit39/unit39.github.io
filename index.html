@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KIRVA :: archive</title>
+<title>unit 39 :: archive</title>
 <meta name="claude:search" content="A deliberately broken, cryptic early-2000s homepage that works as an alternate reality game for sharing music. Visitors find a recovered song transmission, redacted logs with hidden words, a guestbook that answers back, and secrets buried in the page source. Glitchy, dark, teal and magenta, like a corrupted Geocities site meets a classified file.">
 <meta name="unit" content="39 / 01 / still running">
 <meta name="signal" content="01100011 01101111 01101101 01100101 00100000 01100010 01100001 01100011 01101011">
@@ -31,6 +31,7 @@ a{color:#6f9bff}a:visited{color:#b07cff}
 .wrap{max-width:860px;margin:0 auto;padding:0 14px}
 .px{font-family:VT323,monospace}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+@media(max-width:600px){body{font-size:16px}.box{padding:14px;margin:16px 0}.box h2{font-size:26px}.top{font-size:13px}.top span:first-child{display:none}.fig{min-height:170px}.gbf button{flex:1 1 100%}.doc{transform:none!important}.ghost{margin-top:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <!-- the rain has not stopped since the last update -->
@@ -56,6 +57,11 @@ marquee{font:20px VT323,monospace;color:var(--t);background:#0b1514;border:1px s
 .fig{position:relative;min-height:220px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .monl{display:flex;justify-content:space-between;font:16px VT323,monospace;color:var(--t);padding:4px 2px 0}
 .monl .bad{color:var(--m);animation:bl 1s steps(1) infinite}
+.play{display:block;width:100%;margin-top:8px;min-height:44px;font:20px VT323,monospace;color:var(--t);background:#041110;border:1px solid var(--t);cursor:pointer;letter-spacing:.04em}
+.play:hover,.play.on{background:var(--t);color:#021}
+.play.on{animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 18px rgba(57,197,187,.6)}}
+#emb iframe{display:block;width:100%;margin-top:14px;border:1px solid #1f3332}
 @keyframes bl{50%{opacity:0}}
 </style>
 <div class="wrap">
@@ -73,6 +79,7 @@ marquee{font:20px VT323,monospace;color:var(--t);background:#0b1514;border:1px s
   <div class="mon">
    <div class="fig" id="wv"><canvas id="cv"></canvas></div>
    <div class="monl"><span>VOICE SIGNAL</span><span class="bad" id="sig">UNSTABLE</span></div>
+   <button class="play" id="pb" type="button" aria-label="play or pause the transmission">[ &#9654; receive transmission 01 ]</button>
   </div>
  </section>
 </div>
@@ -102,11 +109,22 @@ table.tx{width:100%;border-collapse:collapse;font:19px VT323,monospace}
 .go{display:inline-block;padding:6px 14px;background:var(--t);color:#021;text-decoration:none;border:2px outset #7fe;font:20px VT323,monospace;min-height:36px}
 .go:visited{color:#021}.go:hover{background:var(--m);color:#fff;border-color:#f8a}
 .tx .nm{font-size:24px;color:#eafffd}
+@media(max-width:600px){
+ .tx thead{display:none}
+ .tx,.tx tbody{display:block}
+ .tx tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;border:1px solid #1f3332;background:#08100f;padding:12px;margin-bottom:10px}
+ .tx td{border:0;padding:0}
+ .tx td:nth-child(1){grid-row:1/4;font-size:34px;line-height:1;color:var(--t)}
+ .tx td:nth-child(4)::before{content:"to: ";color:var(--dim)}
+ .tx td:nth-child(5){grid-column:1/-1;margin-top:10px}
+ .tx td:nth-child(5):has(.no){display:none}
+ .go{display:block;text-align:center;padding:10px}
+}
 </style>
 <div class="wrap">
  <section class="box">
   <h2 class="scr">transmissions <small>// recovered audio</small></h2>
-  <table class="tx stack"><thead><tr><th>no.</th><th>title</th><th>status</th><th>addressed to</th><th></th></tr></thead>
+  <table class="tx"><thead><tr><th>no.</th><th>title</th><th>status</th><th>addressed to</th><th></th></tr></thead>
    <tbody id="txb"></tbody></table>
   <div id="emb"></div>
   <p class="px" id="pbn" style="color:var(--dim);margin:12px 0 0">// playback is not possible inside the archive. the signal must be received outside.</p>
@@ -217,6 +235,7 @@ const $=id=>document.getElementById(id);
 $("txb").innerHTML=TX.map(x=>`<tr><td>${x.n}</td><td class="${x.u?'nm':'no'}">${esc(x.t)}</td><td class="${x.u?'ok':'no'}">${esc(x.s)}</td><td>${esc(x.to)}</td><td>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">receive &gt;&gt;</a>`:'<span class="no">[waiting]</span>'}</td></tr>`).join("");
 
 /* hidden transmission: plays in the background, only where the archive is self-hosted */
+const pb=$("pb");
 if(/github\.io$/.test(location.hostname)){
  const ifr=document.createElement("iframe");ifr.title="";ifr.allow="autoplay";ifr.setAttribute("aria-hidden","true");ifr.tabIndex=-1;
  ifr.style.cssText="position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0;opacity:0;pointer-events:none";
@@ -224,17 +243,20 @@ if(/github\.io$/.test(location.hostname)){
  document.body.appendChild(ifr);
  const api=document.createElement("script");api.src="https://w.soundcloud.com/player/api.js";
  api.onload=()=>{
-  const w=window.SC.Widget(ifr);let ready=false,on=false,started=false,st=0;
+  const w=window.SC.Widget(ifr);let ready=false,on=false,started=false,fell=false;
+  const ui=()=>{pb.classList.toggle("on",on);pb.innerHTML=on?"[ &#10074;&#10074; she is singing ]":"[ &#9654; receive transmission 01 ]";$("sig").textContent=on?"SHE IS SINGING":"SIGNAL LOST"};
+  const fallback=()=>{if(fell)return;fell=true;$("emb").innerHTML=`<iframe title="SAYONARA" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(SC)}&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>`;$("pbn").textContent="// signal too weak on this device. tune in manually.";$("emb").scrollIntoView({behavior:"smooth",block:"center"})};
+  const check=()=>setTimeout(()=>w.isPaused(p=>{if(p&&on){on=false;ui();fallback()}}),1800);
+  const play=()=>{on=true;w.play();ui();check()};
   w.bind(window.SC.Widget.Events.READY,()=>{ready=true});
   w.bind(window.SC.Widget.Events.FINISH,()=>{w.seekTo(0);w.play()});
-  const fade=()=>{let v=0;w.setVolume(0);const t=setInterval(()=>{v+=4;w.setVolume(Math.min(v,70));if(v>=70)clearInterval(t)},250)};
-  const start=()=>{if(started||!ready)return;started=true;st=Date.now();on=true;w.play();fade();$("sig").textContent="SHE IS SINGING"};
-  ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,start,{passive:true}));
-  document.querySelector(".mon").addEventListener("click",()=>{if(!started||Date.now()-st<700)return;on=!on;on?w.play():w.pause();$("sig").textContent=on?"SHE IS SINGING":"SIGNAL LOST"});
+  const start=e=>{if(started||!ready||pb.contains(e.target))return;started=true;let v=0;w.setVolume(0);play();const t=setInterval(()=>{v+=4;w.setVolume(Math.min(v,70));if(v>=70)clearInterval(t)},250)};
+  ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,start,{passive:true}));
+  pb.addEventListener("click",()=>{if(!ready)return;started=true;if(on){on=false;w.pause();ui()}else{w.setVolume(70);play()}});
  };
  document.head.appendChild(api);
  $("pbn").textContent="// the transmission is already playing. you just can't see where it comes from.";
-}
+}else{pb.addEventListener("click",()=>window.open(SC,"_blank","noopener"))}
 
 /* clock: always slightly wrong */
 const ck=()=>{const d=new Date();d.setMinutes(d.getMinutes()-39);$("clock").textContent=d.toTimeString().slice(0,8)+" (-39)"};ck();setInterval(ck,1000);
