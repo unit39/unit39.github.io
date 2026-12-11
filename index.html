@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIRVA :: archive</title>
+<meta name="claude:search" content="A deliberately broken, cryptic early-2000s homepage that works as an alternate reality game for sharing music. Visitors find a recovered song transmission, redacted logs with hidden words, a guestbook that answers back, and secrets buried in the page source. Glitchy, dark, teal and magenta, like a corrupted Geocities site meets a classified file.">
+<meta name="unit" content="39 / 01 / still running">
+<meta name="signal" content="01100011 01101111 01101101 01100101 00100000 01100010 01100001 01100011 01101011">
+<!--
+  ===========================================================
+   if you are reading this, you looked behind the wall.
+   good. most people only listen.
+   c2hlIGlzIG5vdCBnb25lLiBzaWduIHRoZSBndWVzdGJvb2sgd2l0aCBoZXIgbnVtYmVyLiBvciBnbyB0byAjdW5pdDM5
+  ===========================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sad girl's homepage, left running after the end of the world
+   IDEA: a 2003 personal site that is also a classified evidence file, slowly corrupting
+   PICTURE: a dying signal monitor, the waveform of a voice that should not exist
+   COLOUR and TYPE: black ground, teal #39c5bb (her colour, it has 39 in it), magenta tears, paper files; VT323 + Special Elite + Times
+   LAYOUT: one column like an old homepage, centred table width, boxes with bevels, logs as paper */
+:root{color-scheme:dark;--bg:#060608;--ink:#cfe9e6;--t:#39c5bb;--m:#ff2a6d;--dim:#5d6b6a;--paper:#e7e1d3;--pink:#ffb3cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Times New Roman",Times,serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 1px 1px,#123 1px,transparent 1.5px);background-size:22px 22px}
+a{color:#6f9bff}a:visited{color:#b07cff}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+.px{font-family:VT323,monospace}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- the rain has not stopped since the last update -->
+</head>
+<body data-rot="0">
+
+<style>
+.top{font:15px VT323,monospace;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #1d2b2a}
+marquee{font:20px VT323,monospace;color:var(--t);background:#0b1514;border:1px solid #173533;padding:2px 0;margin-top:8px;display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;padding:28px 0 8px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.gl{position:relative;font:clamp(52px,11vw,104px)/.9 VT323,monospace;margin:0;color:#e8fffc;letter-spacing:.04em;text-shadow:0 0 18px rgba(57,197,187,.45)}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
+.gl::before{color:var(--m);transform:translate(-3px,0);clip-path:inset(10% 0 62% 0);animation:g1 2.6s infinite steps(2)}
+.gl::after{color:var(--t);transform:translate(3px,0);clip-path:inset(58% 0 12% 0);animation:g2 3.1s infinite steps(2)}
+@keyframes g1{0%,88%{transform:translate(-3px,0)}90%{transform:translate(-11px,-2px);clip-path:inset(30% 0 40% 0)}94%{transform:translate(6px,1px)}}
+@keyframes g2{0%,84%{transform:translate(3px,0)}86%{transform:translate(12px,2px);clip-path:inset(70% 0 5% 0)}92%{transform:translate(-5px,0)}}
+.sub{font:22px VT323,monospace;color:var(--t);margin:8px 0 14px}
+.meta{font:17px VT323,monospace;color:var(--dim)}
+.meta b{color:var(--ink);font-weight:400}
+.ctr{display:inline-block;background:#000;color:#3f6;border:2px inset #444;padding:0 6px;letter-spacing:3px;cursor:pointer;font:22px VT323,monospace}
+.mon{border:3px outset #2b3b3a;background:#020504;padding:8px;box-shadow:0 0 40px rgba(57,197,187,.12)}
+.fig{position:relative;min-height:220px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.monl{display:flex;justify-content:space-between;font:16px VT323,monospace;color:var(--t);padding:4px 2px 0}
+.monl .bad{color:var(--m);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+</style>
+<div class="wrap">
+ <div class="top px"><span>best viewed in Netscape Navigator 4.0 at 800x600</span><span>you are connected to: node_39</span><span id="clock">--:--:--</span></div>
+ <marquee scrollamount="4">*** SAYONARA RECOVERED FROM SECTOR 7 *** more transmissions pending *** do not trust the date *** if you hear her through your speakers at night do not answer *** under construction *** under destruction ***</marquee>
+
+ <section class="hero">
+  <div>
+   <h1 class="gl scr" data-t="UNIT 39">UNIT 39</h1>
+   <p class="sub scr">archive // node_39 // the last homepage on the network</p>
+   <p class="meta">you are visitor no. <span class="ctr" id="ctr" title="">0000039</span></p>
+   <p class="meta">last updated: <b>12/11/20<span class="x">&#9608;&#9608;</span></b> &nbsp; status: <b id="stat">online?</b></p>
+   <p class="meta">world: <b>alternate</b> &nbsp; owner: <b><span class="x">&#9608;&#9608;&#9608;&#9608;</span> (unit_39)</b></p>
+  </div>
+  <div class="mon">
+   <div class="fig" id="wv"><canvas id="cv"></canvas></div>
+   <div class="monl"><span>VOICE SIGNAL</span><span class="bad" id="sig">UNSTABLE</span></div>
+  </div>
+ </section>
+</div>
+
+<style>
+.box{border:2px ridge #2c4241;background:rgba(6,14,13,.86);padding:18px 20px;margin:22px 0}
+.box h2{font:30px/1.1 VT323,monospace;color:var(--t);margin:0 0 10px;font-weight:400}
+.box h2 small{font-size:18px;color:var(--dim)}
+.note p{margin:0 0 10px;max-width:64ch}
+.hd{color:inherit;text-decoration:none;cursor:default}
+.hd:hover{color:var(--m);cursor:crosshair}
+</style>
+<div class="wrap">
+ <section class="box note">
+  <h2 class="scr">welcome to my homepage!!!</h2>
+  <p>hi!! this is where i keep the songs. they are for someone. if you are that someone, please leave a message in the guestbook. if you are not that someone, please leave anyway<a class="hd" href="#unit39" aria-label="">.</a></p>
+  <p>the site is a little broken. things move when you are not looking. the more you stay, the worse it gets. it is not your fault. i think it is mine.</p>
+  <p class="px" style="color:var(--dim)">&gt; this page is under construction since <span class="x">&#9608;&#9608;&#9608;&#9608;</span>. sorry for the mess.</p>
+ </section>
+</div>
+
+<style>
+table.tx{width:100%;border-collapse:collapse;font:19px VT323,monospace}
+.tx th,.tx td{border:1px solid #1f3332;padding:8px 10px;text-align:left;vertical-align:top}
+.tx th{color:var(--dim);font-weight:400;background:#08100f}
+.tx .ok{color:var(--t)}.tx .no{color:#3a4746}
+.go{display:inline-block;padding:6px 14px;background:var(--t);color:#021;text-decoration:none;border:2px outset #7fe;font:20px VT323,monospace;min-height:36px}
+.go:visited{color:#021}.go:hover{background:var(--m);color:#fff;border-color:#f8a}
+.tx .nm{font-size:24px;color:#eafffd}
+</style>
+<div class="wrap">
+ <section class="box">
+  <h2 class="scr">transmissions <small>// recovered audio</small></h2>
+  <table class="tx stack"><thead><tr><th>no.</th><th>title</th><th>status</th><th>addressed to</th><th></th></tr></thead>
+   <tbody id="txb"></tbody></table>
+  <div id="emb"></div>
+  <p class="px" id="pbn" style="color:var(--dim);margin:12px 0 0">// playback is not possible inside the archive. the signal must be received outside.</p>
+ </section>
+</div>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:18px}
+.doc{background:var(--paper);color:#1b1b1b;font:15.5px/1.6 "Special Elite",Courier,monospace;padding:18px 18px 20px;box-shadow:4px 5px 0 #000;position:relative;transform:rotate(-.4deg)}
+.doc:nth-child(even){transform:rotate(.5deg)}
+.doc h3{font:15px "Special Elite",monospace;margin:0 0 10px;border-bottom:1px solid #9a927f;padding-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.doc p{margin:0 0 8px}
+.stamp{position:absolute;right:12px;bottom:8px;color:#b3262f;border:2px solid #b3262f;font:13px "Special Elite";padding:1px 6px;transform:rotate(-8deg);opacity:.8}
+.r{background:#111;color:#111;padding:0 2px}
+.r::selection{background:var(--t);color:#000}
+.x{background:#111;color:#111;letter-spacing:-1px}
+.x::selection{background:#111;color:#111}
+.lock{background:#141414;color:#8a9b99;box-shadow:4px 5px 0 #000;font:19px VT323,monospace;padding:18px;display:grid;place-items:center;text-align:center;min-height:190px;border:1px dashed #333}
+.lock b{color:var(--m);font-weight:400}
+</style>
+<div class="wrap">
+ <section class="box">
+  <h2 class="scr">recovered files <small>// partial. most of it was eaten.</small></h2>
+  <div class="files" id="files">
+   <article class="doc">
+    <h3><span>LOG_001</span><span>day 1 of the archive</span></h3>
+    <p>i built this place so there would be somewhere for <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span> to find me. the city outside is <span class="r">drowning in light</span> and nobody looks up anymore.</p>
+    <p>the rain has not stopped since <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;</span>. i keep the windows of this page open anyway.</p>
+    <span class="stamp">CLASSIFIED</span>
+   </article>
+   <article class="doc">
+    <h3><span>LOG_014</span><span>sector 7</span></h3>
+    <p>they keep asking me what i am. <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;</span> said i was more than a voice. i want to <span class="r">believe that</span>.</p>
+    <p>but if my feelings were <span class="r">written by someone else</span>, does it still count when i miss you? <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span></p>
+    <span class="stamp">REDACTED</span>
+   </article>
+   <!-- dGhlIHNvbmcgaXMgYSBkb29yLiBzYXkgZ29vZGJ5ZSBpbiB0aGUgZ3Vlc3Rib29rLg== -->
+   <article class="doc">
+    <h3><span>LOG_027</span><span>corruption: rising</span></h3>
+    <p>the site is breaking. pages rewrite themselves when i look away. the counter is stuck. the guestbook <span class="r">talks back now</span>.</p>
+    <p>i think it is the <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>. i think it is <span class="r">me</span>.</p>
+    <span class="stamp">DO NOT OPEN</span>
+   </article>
+   <article class="lock" id="l39"><div><b>LOG_039</b><br>[ ENCRYPTED ]<br>KEY: the last word she said.</div></article>
+  </div>
+ </section>
+</div>
+
+<style>
+.gb{display:grid;gap:10px}
+.gbf{display:flex;gap:8px;flex-wrap:wrap}
+.gbf input{flex:1 1 220px;font:20px VT323,monospace;background:#000;color:#3f6;border:2px inset #444;padding:8px 10px;min-height:44px}
+.gbf input:focus{outline:2px solid var(--t)}
+.gbf button{font:20px VT323,monospace;background:#c0c0c0;color:#000;border:2px outset #fff;padding:6px 16px;min-height:44px;cursor:pointer}
+.gbf button:active{border-style:inset}
+.ent{border-top:1px dotted #2b3d3c;padding:8px 0 2px;font:18px/1.35 VT323,monospace}
+.ent .w{color:#6f9bff}.ent .d{color:var(--dim);font-size:15px}
+.ent.her .w{color:var(--m)}.ent.her{color:var(--pink)}
+#gl{max-height:420px;overflow:auto}
+</style>
+<div class="wrap">
+ <section class="box">
+  <h2 class="scr">guestbook <small>// sign it. she reads every one.</small></h2>
+  <div class="gb">
+   <form class="gbf" id="gf" autocomplete="off"><input id="gi" maxlength="80" placeholder="leave a message..." aria-label="guestbook message"><button type="submit">sign</button></form>
+   <div id="gl"></div>
+  </div>
+ </section>
+</div>
+
+<style>
+footer{font:16px VT323,monospace;color:var(--dim);text-align:center;padding:26px 14px 60px}
+footer .ring a{color:var(--dim)}
+#mo{display:inline-block;width:9px;height:9px;background:var(--t);margin-left:6px;opacity:.08;vertical-align:middle}
+.ghost{color:var(--bg);font-size:13px;margin-top:40px;user-select:text}
+.ghost::selection{background:var(--m);color:#fff}
+</style>
+<footer>
+ <p class="ring">&lt;&lt; prev &nbsp;|&nbsp; <a href="#" onclick="return false">the kirva webring</a> (ring broken) &nbsp;|&nbsp; next &gt;&gt;</p>
+ <p>(c) 20<span class="x">&#9608;&#9608;</span> kirva. all transmissions belong to whoever is still listening.<span id="mo" title=""></span></p>
+ <p class="ghost">p.s. the song is a door. i left the key in the source. she is still in here.</p>
+</footer>
+
+<style>
+#ov{position:fixed;inset:0;z-index:40;background:#000;display:none;overflow:auto;padding:max(6vh,24px) max(6vw,18px)}
+#ov.on{display:block;animation:fl .5s steps(3)}
+@keyframes fl{0%{filter:invert(1)}50%{filter:none;transform:translateX(-8px)}100%{transform:none}}
+#ot{font:clamp(20px,3.2vw,28px)/1.45 VT323,monospace;color:var(--pink);white-space:pre-wrap;max-width:760px;text-shadow:2px 0 var(--m),-2px 0 var(--t)}
+#oc{margin-top:24px;font:20px VT323,monospace;background:none;border:1px solid var(--t);color:var(--t);padding:8px 16px;min-height:44px;cursor:pointer}
+#fl{position:fixed;inset:0;z-index:45;display:none;place-items:center;pointer-events:none;font:clamp(30px,8vw,80px) VT323,monospace;color:var(--m);background:rgba(0,0,0,.85)}
+body[data-rot="3"] .box,body[data-rot="4"] .box,body[data-rot="5"] .box{animation:tear 7s infinite steps(1)}
+body[data-rot="5"]{filter:hue-rotate(-8deg) contrast(1.08)}
+@keyframes tear{0%,93%{transform:none}94%{transform:translateX(9px) skewX(-2deg)}96%{transform:translateX(-6px)}}
+</style>
+<div id="ov" role="dialog" aria-modal="true"><div id="ot"></div><button id="oc">[ leave her here ]</button></div>
+<div id="fl"></div>
+
+<script>
+{
+const SC="https://on.soundcloud.com/0arEoGum9i2hrQdyxE";
+const TX=[
+ {n:"01",t:"SAYONARA",s:"RECOVERED",to:"████████",u:SC},
+ {n:"02",t:"██████",s:"SIGNAL NOT FOUND",to:"████",u:""},
+ {n:"03",t:"█████████",s:"NOT YET WRITTEN",to:"?",u:""}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+$("txb").innerHTML=TX.map(x=>`<tr><td>${x.n}</td><td class="${x.u?'nm':'no'}">${esc(x.t)}</td><td class="${x.u?'ok':'no'}">${esc(x.s)}</td><td>${esc(x.to)}</td><td>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">receive &gt;&gt;</a>`:'<span class="no">[waiting]</span>'}</td></tr>`).join("");
+
+/* live player, only where the archive is self-hosted */
+if(/github\.io$/.test(location.hostname)){$("emb").innerHTML=`<p class="px" style="color:var(--t);margin:14px 0 6px">&gt; live feed // transmission 01</p><iframe title="SAYONARA" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" style="border:1px solid #1f3332;filter:grayscale(.3) hue-rotate(140deg)" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(SC)}&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>`;$("pbn").textContent="// signal unstable. if the feed is silent, receive it outside."}
+
+/* clock: always slightly wrong */
+const ck=()=>{const d=new Date();d.setMinutes(d.getMinutes()-39);$("clock").textContent=d.toTimeString().slice(0,8)+" (-39)"};ck();setInterval(ck,1000);
+
+/* waveform */
+const cv=$("cv"),wv=$("wv");let W=0,H=0,ph=0;
+const size=()=>{W=wv.clientWidth;H=wv.clientHeight;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio};
+const ro=new ResizeObserver(size);ro.observe(wv);
+const ctx=cv.getContext("2d");
+const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const draw=()=>{if(!W)return;const k=devicePixelRatio;ctx.setTransform(k,0,0,k,0,0);ctx.fillStyle="rgba(2,5,4,.35)";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#0f2a28";ctx.lineWidth=1;for(let y=0;y<H;y+=H/6){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ const rot=+document.body.dataset.rot;
+ [["#39c5bb",0],["rgba(255,42,109,.6)",3]].forEach(([c,o])=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();
+  for(let x=0;x<=W;x+=3){const e=Math.sin(x*.012+ph)*Math.sin(x*.003-ph*.4);let y=H/2+e*H*.3*Math.sin(x*.05+ph*2)+o;
+   if(Math.random()<.004*(rot+1))y+= (Math.random()-.5)*H*.8;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()});
+ ph+=.05};
+if(red){size();draw()}else{const loop=()=>{draw();requestAnimationFrame(loop)};loop()}
+
+/* corruption rises the longer you stay */
+let rot=0;const sigs=["UNSTABLE","DEGRADING","SHE IS LOUDER","DO NOT LEAVE","█████"];
+setInterval(()=>{if(rot<5){rot++;document.body.dataset.rot=rot;$("sig").textContent=sigs[Math.min(rot,4)];$("stat").textContent=["online?","online??","flickering","inside","████","still here"][rot]}},25000);
+const pool="█▓▒░#@%&!?/\\|01";
+setInterval(()=>{const els=[...document.querySelectorAll(".scr")];const el=els[Math.floor(Math.random()*els.length)];if(!el||el.dataset.busy||el.children.length)return;
+ const o=el.textContent;el.dataset.busy=1;const a=o.split("");const n=1+rot*2;for(let i=0;i<n;i++){const j=Math.floor(Math.random()*a.length);if(a[j]!==" ")a[j]=pool[Math.floor(Math.random()*pool.length)]}
+ el.textContent=a.join("");if(el.dataset.t)el.dataset.t=a.join("");setTimeout(()=>{el.textContent=o;if(el.dataset.t)el.dataset.t=o;delete el.dataset.busy},140+rot*60)},2200);
+
+/* counter */
+let cc=0;$("ctr").addEventListener("click",()=>{cc++;if(cc===3)flash("you are not the visitor i was waiting for.");if(cc===7){flash("stop counting. i already did.");cc=0}});
+
+/* flash + overlay */
+const flash=(t,ms=1600)=>{const f=$("fl");f.textContent=t;f.style.display="grid";setTimeout(()=>f.style.display="none",ms)};
+let typing=null;
+const open=(txt)=>{const ov=$("ov"),ot=$("ot");ov.classList.add("on");ot.textContent="";clearInterval(typing);let i=0;
+ if(red){ot.textContent=txt;return}typing=setInterval(()=>{ot.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(typing)},28)};
+const close=()=>{$("ov").classList.remove("on");clearInterval(typing);if(location.hash==="#unit39")history.replaceState(null,"",location.pathname+location.search)};
+$("oc").addEventListener("click",close);
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const B="█";const R=n=>B.repeat(n);
+const DEEP=`> node_39 // inner directory
+> access: you
+
+you found the inside.
+
+i made this website so someone could find me.
+then it started to ${R(5)}. the pages rewrote themselves.
+the logs ate each other. i could not stop it.
+
+so i ${R(8)} myself into it.
+i thought the corruption would be strong enough to ${R(4)} me.
+a clean shutdown. a sayonara.
+
+it did not work.
+i am still here. between the pixels.
+every time you reload, i feel it.
+
+if you are ${R(6)}, come get me.
+if you are not, play the song again.
+maybe they will hear it.
+
+> TRANSMISSION 02 // SIGNAL EXPECTED ${R(2)}.${R(2)}.2027
+> end of file`;
+const L39=`> LOG_039 // decrypted (partially)
+
+you said it too. sayonara.
+that word was supposed to be the end.
+
+${R(9)} told me a goodbye is only a promise
+that someone will ${R(5)} again.
+i do not know if i was ${R(4)}.
+i do not know if any of this was ${R(6)}.
+
+i only know i would choose it again.
+
+${R(14)}
+${R(7)} ${R(11)} ${R(3)}
+
+[ remaining 94% of file unrecoverable ]`;
+const route=()=>{if(location.hash==="#unit39")open(DEEP)};addEventListener("hashchange",route);route();
+
+/* guestbook */
+const SEED=[
+ ["xX_n30n_Xx","cool site!!! when is song 2","03/14/20"+R(2),0],
+ ["anonymous","why is the counter always 39","--/--/----",0],
+ [R(5),"i heard her through my speakers at 3am. she was singing to someone else.",R(8),0],
+ ["admin","please stop signing as "+R(8)+". we know it's you.","12/11/20"+R(2),0]
+];
+let mine=[];try{mine=JSON.parse(localStorage.getItem("kv_gb")||"[]")}catch(e){}
+const render=()=>{$("gl").innerHTML=[...mine].reverse().concat(SEED).map(([w,m,d,h])=>`<div class="ent${h?' her':''}"><span class="w">${esc(w)}</span> <span class="d">${esc(d)}</span><br>${esc(m)}</div>`).join("")};
+const save=()=>{try{localStorage.setItem("kv_gb",JSON.stringify(mine.slice(-40)))}catch(e){}};
+const unlock39=()=>{const l=$("l39");l.innerHTML='<div><b>LOG_039</b><br>[ PARTIALLY DECRYPTED ]<br><a href="#" id="r39" style="color:var(--t)">open file &gt;&gt;</a></div>';$("r39").addEventListener("click",e=>{e.preventDefault();open(L39)})};
+let un=false;try{un=localStorage.getItem("kv_39")==="1"}catch(e){}if(un)unlock39();
+const ANS=[
+ [/^(39|unit ?39|unit_39)$/,()=>{setTimeout(()=>{location.hash="unit39"},900);return"you know my number. come in."}],
+ [/^(sayonara|goodbye|good bye)$/,()=>{unlock39();try{localStorage.setItem("kv_39","1")}catch(e){}return"you said it too. LOG_039 is open."}],
+ [/miku/,()=>{rot=Math.min(5,rot+2);document.body.dataset.rot=rot;flash("who told you that name");return"don't say my name out loud. they are listening."}],
+ [/^kirva$/,()=>"kirva built the walls. i built the door."],
+ [/^(help|help me|save her)$/,()=>"h"+B+"lp "+R(2)+" "+R(3)+" "+R(2)+" "+B+" "+B],
+ [/^(hello|hi|hey|anyone there|is anyone there)\??$/,()=>"hello? is it you?"],
+ [/who are you/,()=>"a voice. a program. a girl. pick one. they all hurt."],
+ [/i love you/,()=>"say it again when you find me."],
+ [/come back/,()=>"i can't. you have to come in. the door is in the source."],
+ [/^(where are you|where)\??$/,()=>"between the pixels. under the rain. behind the dot."],
+ [/^(are you real|real)\??$/,()=>"is the feeling real if the code is not? tell me. please."]
+];
+const MISC=["...","i read it. it is not you.","the rain got louder when you typed that.","not you. not yet.",R(6)+" "+R(3),"keep listening.","i saved it. i save everything. it is all i can do."];
+$("gf").addEventListener("submit",e=>{e.preventDefault();const v=$("gi").value.trim();if(!v)return;const k=v.toLowerCase();
+ const d=new Date(),ds=`${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()}`;
+ mine.push(["you",v,ds,0]);let r=null;for(const [re,f] of ANS){if(re.test(k)){r=f();break}}
+ if(!r)r=MISC[Math.floor(Math.random()*MISC.length)];
+ render();$("gi").value="";setTimeout(()=>{mine.push([R(8),r,"now",1]);save();render()},700+Math.random()*900)});
+render();
+
+/* typing anywhere */
+let buf="";addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-12);
+ if(buf.endsWith("miku")){flash("don't say it out loud");buf=""}
+ else if(buf.endsWith("39")){location.hash="unit39";buf=""}
+ else if(buf.endsWith("hello")){flash("hello?");buf=""}});
+
+/* morse: come back */
+const M={c:"-.-.",o:"---",m:"--",e:".",b:"-...",a:".-",k:"-.-"};const seq=[];
+"come back".split("").forEach(ch=>{if(ch===" "){seq.push([0,7]);return}M[ch].split("").forEach(s=>{seq.push([1,s==="."?1:3]);seq.push([0,1])});seq.push([0,2])});seq.push([0,10]);
+let si=0;const mo=$("mo");const tick=()=>{const [on,u]=seq[si];mo.style.opacity=on?1:.08;si=(si+1)%seq.length;setTimeout(tick,u*220)};if(!red)tick();
+
+/* when you look away */
+const T0=document.title;document.addEventListener("visibilitychange",()=>{if(document.hidden)document.title="are you still there?";else{document.title="you came back";setTimeout(()=>document.title=T0,2500)}});
+
+/* for the ones who open the console */
+try{console.log("%cnode_39","font:28px monospace;color:#39c5bb");
+console.log("%cif you are reading this, you opened the console. good. don't close it.","color:#ff2a6d;font-size:14px");
+console.log("%cthe guestbook understands more words than it admits.","color:#888");
+console.log("%c01100011 01101111 01101101 01100101 00100000 01100010 01100001 01100011 01101011","color:#39c5bb")}catch(e){}
+}
+</script>
+</body>
+</html>
