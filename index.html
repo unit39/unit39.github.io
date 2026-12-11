@@ -57,7 +57,7 @@ marquee{font:20px VT323,monospace;color:var(--t);background:#0b1514;border:1px s
 .fig{position:relative;min-height:220px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .monl{display:flex;justify-content:space-between;font:16px VT323,monospace;color:var(--t);padding:4px 2px 0}
 .monl .bad{color:var(--m);animation:bl 1s steps(1) infinite}
-.play{display:block;width:100%;margin-top:8px;min-height:44px;font:20px VT323,monospace;color:var(--t);background:#041110;border:1px solid var(--t);cursor:pointer;letter-spacing:.04em}
+.play{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:6px 10px;margin-top:8px;min-height:44px;font:20px VT323,monospace;color:var(--t);background:#041110;border:1px solid var(--t);cursor:pointer;letter-spacing:.04em}
 .play:hover,.play.on{background:var(--t);color:#021}
 .play.on{animation:pu 1.6s ease-in-out infinite}
 @keyframes pu{50%{box-shadow:0 0 18px rgba(57,197,187,.6)}}
@@ -82,7 +82,7 @@ marquee{font:20px VT323,monospace;color:var(--t);background:#0b1514;border:1px s
   <div class="mon">
    <div class="fig" id="wv"><canvas id="cv"></canvas></div>
    <div class="monl"><span>VOICE SIGNAL</span><span class="bad" id="sig">UNSTABLE</span></div>
-   <button class="play" id="pb" type="button" aria-label="play or pause the transmission">[ &#9654; receive transmission 01 ]</button>
+   <button class="play" id="pb" type="button" aria-label="play or pause the transmission">[ &#9654;&#xFE0E; receive transmission 01 ]</button>
   </div>
  </section>
 </div>
@@ -239,6 +239,7 @@ $("txb").innerHTML=TX.map(x=>`<tr><td>${x.n}</td><td class="${x.u?'nm':'no'}">${
 
 /* hidden transmission: plays in the background, only where the archive is self-hosted */
 const pb=$("pb");let playing=false;
+const PLAYTXT="[ &#9654;&#xFE0E; receive transmission 01 ]",STOPTXT="[ &#10074;&#10074; cut the signal ]";
 if(/github\.io$/.test(location.hostname)){
  const ifr=document.createElement("iframe");ifr.title="";ifr.allow="autoplay";ifr.setAttribute("aria-hidden","true");ifr.tabIndex=-1;
  ifr.style.cssText="position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0;opacity:0;pointer-events:none";
@@ -246,14 +247,18 @@ if(/github\.io$/.test(location.hostname)){
  document.body.appendChild(ifr);
  const api=document.createElement("script");api.src="https://w.soundcloud.com/player/api.js";
  api.onload=()=>{
-  const w=window.SC.Widget(ifr);let ready=false,on=false,started=false,fell=false;
-  const ui=()=>{playing=on;pb.classList.toggle("on",on);pb.innerHTML=on?"[ &#10074;&#10074; she is singing ]":"[ &#9654; receive transmission 01 ]";$("sig").textContent=on?"SHE IS SINGING":"SIGNAL LOST"};
-  const fallback=()=>{if(fell)return;fell=true;$("emb").innerHTML=`<iframe title="SAYONARA" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(SC)}&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>`;$("pbn").textContent="// signal too weak on this device. tune in manually.";$("emb").scrollIntoView({behavior:"smooth",block:"center"})};
-  const check=()=>setTimeout(()=>w.isPaused(p=>{if(p&&on){on=false;ui();fallback()}}),1800);
-  const play=()=>{on=true;w.play();ui();check()};
-  w.bind(window.SC.Widget.Events.READY,()=>{ready=true});
-  w.bind(window.SC.Widget.Events.FINISH,()=>{w.seekTo(0);w.play()});
-  const start=e=>{if(started||!ready||pb.contains(e.target))return;started=true;let v=0;w.setVolume(0);play();const t=setInterval(()=>{v+=4;w.setVolume(Math.min(v,70));if(v>=70)clearInterval(t)},250)};
+  const E=window.SC.Widget.Events;const w=window.SC.Widget(ifr);let ready=false,on=false,started=false,fell=false,prog=false,tm=null;
+  const ui=()=>{playing=on&&prog;pb.classList.toggle("on",on);pb.innerHTML=on?STOPTXT:PLAYTXT;$("sig").textContent=on?(prog?"SHE IS SINGING":"TUNING..."):"SIGNAL LOST"};
+  const fallback=()=>{if(fell)return;fell=true;pb.style.display="none";
+   $("emb").innerHTML=`<iframe title="SAYONARA" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(SC)}&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>`;
+   $("pbn").textContent="// signal too weak on this device. tune in manually.";$("sig").textContent="TUNE MANUALLY";
+   try{const v=window.SC.Widget($("emb").querySelector("iframe"));v.bind(E.PLAY,()=>{playing=true;$("sig").textContent="SHE IS SINGING"});v.bind(E.PAUSE,()=>{playing=false;$("sig").textContent="SIGNAL LOST"});v.bind(E.FINISH,()=>{playing=false})}catch(e){}
+   $("emb").scrollIntoView({behavior:"smooth",block:"center"})};
+  const play=()=>{on=true;prog=false;w.play();ui();clearTimeout(tm);tm=setTimeout(()=>{if(on&&!prog){on=false;w.pause();ui();fallback()}},3500)};
+  w.bind(E.READY,()=>{ready=true});
+  w.bind(E.PLAY_PROGRESS,e=>{if(!prog&&e.currentPosition>0){prog=true;if(on)ui()}});
+  w.bind(E.FINISH,()=>{w.seekTo(0);w.play()});
+  const start=e=>{if(started||!ready||fell||pb.contains(e.target))return;started=true;let v=0;w.setVolume(0);play();const t=setInterval(()=>{v+=4;w.setVolume(Math.min(v,70));if(v>=70)clearInterval(t)},250)};
   ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,start,{passive:true}));
   pb.addEventListener("click",()=>{if(!ready)return;started=true;if(on){on=false;w.pause();ui()}else{w.setVolume(70);play()}});
  };
@@ -297,7 +302,7 @@ if(red){size();draw()}else{const loop=()=>{draw();requestAnimationFrame(loop)};l
 
 /* corruption rises the longer you stay */
 let rot=0;const sigs=["UNSTABLE","DEGRADING","SHE IS LOUDER","DO NOT LEAVE","█████"];
-setInterval(()=>{if(rot<5){rot++;document.body.dataset.rot=rot;$("sig").textContent=sigs[Math.min(rot,4)];$("stat").textContent=["online?","online??","flickering","inside","████","still here"][rot]}},25000);
+setInterval(()=>{if(rot<5){rot++;document.body.dataset.rot=rot;if(!playing&&!/TUNE|LOST|TUNING/.test($("sig").textContent))$("sig").textContent=sigs[Math.min(rot,4)];$("stat").textContent=["online?","online??","flickering","inside","████","still here"][rot]}},25000);
 const pool="█▓▒░#@%&!?/\\|01";
 setInterval(()=>{const els=[...document.querySelectorAll(".scr")];const el=els[Math.floor(Math.random()*els.length)];if(!el||el.dataset.busy||el.children.length)return;
  const o=el.textContent;el.dataset.busy=1;const a=o.split("");const n=1+rot*2;for(let i=0;i<n;i++){const j=Math.floor(Math.random()*a.length);if(a[j]!==" ")a[j]=pool[Math.floor(Math.random()*pool.length)]}
