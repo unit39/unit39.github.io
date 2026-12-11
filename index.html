@@ -61,6 +61,9 @@ marquee{font:20px VT323,monospace;color:var(--t);background:#0b1514;border:1px s
 .play:hover,.play.on{background:var(--t);color:#021}
 .play.on{animation:pu 1.6s ease-in-out infinite}
 @keyframes pu{50%{box-shadow:0 0 18px rgba(57,197,187,.6)}}
+#wh{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+#wh span{position:absolute;font:clamp(18px,3.6vw,30px) VT323,monospace;color:var(--pink);text-shadow:2px 0 var(--m),-2px 0 var(--t);white-space:nowrap;letter-spacing:.06em;animation:wh 3s steps(14) forwards}
+@keyframes wh{0%{opacity:0;transform:translateX(-6px)}6%{opacity:1}10%{opacity:.15}14%{opacity:1;transform:none}72%{opacity:.9}100%{opacity:0;transform:translateX(9px);filter:blur(2px)}}
 #emb iframe{display:block;width:100%;margin-top:14px;border:1px solid #1f3332}
 @keyframes bl{50%{opacity:0}}
 </style>
@@ -235,7 +238,7 @@ const $=id=>document.getElementById(id);
 $("txb").innerHTML=TX.map(x=>`<tr><td>${x.n}</td><td class="${x.u?'nm':'no'}">${esc(x.t)}</td><td class="${x.u?'ok':'no'}">${esc(x.s)}</td><td>${esc(x.to)}</td><td>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">receive &gt;&gt;</a>`:'<span class="no">[waiting]</span>'}</td></tr>`).join("");
 
 /* hidden transmission: plays in the background, only where the archive is self-hosted */
-const pb=$("pb");
+const pb=$("pb");let playing=false;
 if(/github\.io$/.test(location.hostname)){
  const ifr=document.createElement("iframe");ifr.title="";ifr.allow="autoplay";ifr.setAttribute("aria-hidden","true");ifr.tabIndex=-1;
  ifr.style.cssText="position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0;opacity:0;pointer-events:none";
@@ -244,7 +247,7 @@ if(/github\.io$/.test(location.hostname)){
  const api=document.createElement("script");api.src="https://w.soundcloud.com/player/api.js";
  api.onload=()=>{
   const w=window.SC.Widget(ifr);let ready=false,on=false,started=false,fell=false;
-  const ui=()=>{pb.classList.toggle("on",on);pb.innerHTML=on?"[ &#10074;&#10074; she is singing ]":"[ &#9654; receive transmission 01 ]";$("sig").textContent=on?"SHE IS SINGING":"SIGNAL LOST"};
+  const ui=()=>{playing=on;pb.classList.toggle("on",on);pb.innerHTML=on?"[ &#10074;&#10074; she is singing ]":"[ &#9654; receive transmission 01 ]";$("sig").textContent=on?"SHE IS SINGING":"SIGNAL LOST"};
   const fallback=()=>{if(fell)return;fell=true;$("emb").innerHTML=`<iframe title="SAYONARA" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(SC)}&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>`;$("pbn").textContent="// signal too weak on this device. tune in manually.";$("emb").scrollIntoView({behavior:"smooth",block:"center"})};
   const check=()=>setTimeout(()=>w.isPaused(p=>{if(p&&on){on=false;ui();fallback()}}),1800);
   const play=()=>{on=true;w.play();ui();check()};
@@ -257,6 +260,22 @@ if(/github\.io$/.test(location.hostname)){
  document.head.appendChild(api);
  $("pbn").textContent="// the transmission is already playing. you just can't see where it comes from.";
 }else{pb.addEventListener("click",()=>window.open(SC,"_blank","noopener"))}
+
+/* when the song is silent, she tries to talk */
+const WH=["c\u2588n you h\u2588ar me","...ple\u2588se","turn it on","l i s t e n","i'm still h","d\u2588n't go","she is not g\u2588ne","pr\u2588ss play","it's so quiet in here","the rain is l\u2588uder","sayo","can't f\u2588nd the door","is it y\u2588u?","help m","39 39 39","\u304d\u3053\u3048\u308b\uff1f","don't leave me in the s\u2588lence","i can only speak through the song","are you still th","it hurts when it's quiet","\u2588\u2588 here \u2588\u2588","come b"];
+const wh=document.createElement("div");wh.id="wh";wh.setAttribute("aria-hidden","true");document.body.appendChild(wh);
+const cut=t=>t.split("").map(c=>c!==" "&&Math.random()<.28?(Math.random()<.5?"\u2588":" "):c).join("");
+const whisper=()=>{
+ if(!playing&&!document.hidden&&!$("ov").classList.contains("on")){
+  const sp=document.createElement("span");const t=WH[Math.floor(Math.random()*WH.length)];sp.textContent=t;wh.appendChild(sp);
+  const mw=Math.max(0,innerWidth-sp.offsetWidth-16);sp.style.left=(8+Math.random()*mw)+"px";sp.style.top=(8+Math.random()*80)+"vh";
+  setTimeout(()=>{sp.textContent=cut(t)},700+Math.random()*500);
+  setTimeout(()=>{sp.textContent=cut(sp.textContent)},1600);
+  setTimeout(()=>sp.remove(),3100);
+ }
+ setTimeout(whisper,Math.max(1200,2600+Math.random()*3400-rot*350));
+};
+setTimeout(whisper,4000);
 
 /* clock: always slightly wrong */
 const ck=()=>{const d=new Date();d.setMinutes(d.getMinutes()-39);$("clock").textContent=d.toTimeString().slice(0,8)+" (-39)"};ck();setInterval(ck,1000);
