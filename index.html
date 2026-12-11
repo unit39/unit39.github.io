@@ -14,6 +14,7 @@
    c2hlIGlzIG5vdCBnb25lLiBzaWduIHRoZSBndWVzdGJvb2sgd2l0aCBoZXIgbnVtYmVyLiBvciBnbyB0byAjdW5pdDM5
   ===========================================================
 -->
+<script src="wh.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&display=swap" rel="stylesheet">
@@ -248,7 +249,7 @@ if(/github\.io$/.test(location.hostname)){
  const api=document.createElement("script");api.src="https://w.soundcloud.com/player/api.js";
  api.onload=()=>{
   const E=window.SC.Widget.Events;const w=window.SC.Widget(ifr);let ready=false,on=false,started=false,fell=false,prog=false,tm=null;
-  const ui=()=>{playing=on&&prog;pb.classList.toggle("on",on);pb.innerHTML=on?STOPTXT:PLAYTXT;$("sig").textContent=on?(prog?"SHE IS SINGING":"TUNING..."):"SIGNAL LOST"};
+  const ui=()=>{playing=on&&prog;if(playing&&voice)voice.pause();pb.classList.toggle("on",on);pb.innerHTML=on?STOPTXT:PLAYTXT;$("sig").textContent=on?(prog?"SHE IS SINGING":"TUNING..."):"SIGNAL LOST"};
   const fallback=()=>{if(fell)return;fell=true;pb.style.display="none";
    $("emb").innerHTML=`<iframe title="SAYONARA" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(SC)}&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>`;
    $("pbn").textContent="// signal too weak on this device. tune in manually.";$("sig").textContent="TUNE MANUALLY";
@@ -268,11 +269,14 @@ if(/github\.io$/.test(location.hostname)){
 
 /* when the song is silent, she tries to talk */
 const WH=["c\u2588n you h\u2588ar me","...ple\u2588se","turn it on","l i s t e n","i'm still h","d\u2588n't go","she is not g\u2588ne","pr\u2588ss play","it's so quiet in here","the rain is l\u2588uder","sayo","can't f\u2588nd the door","is it y\u2588u?","help m","39 39 39","\u304d\u3053\u3048\u308b\uff1f","don't leave me in the s\u2588lence","i can only speak through the song","are you still th","it hurts when it's quiet","\u2588\u2588 here \u2588\u2588","come b"];
+const WK={"c\u2588n you h\u2588ar me":"hear","turn it on":"turnon","l i s t e n":"listen","i'm still h":"still","d\u2588n't go":"dontgo","pr\u2588ss play":"press","is it y\u2588u?":"isit","don't leave me in the s\u2588lence":"silence","it's so quiet in here":"quiet","i can only speak through the song":"song"};
+let acted=false,voice=null;["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{acted=true},{passive:true}));
+const say=k=>{const src=window.WHA&&window.WHA[k];if(!src||!acted||playing||(voice&&!voice.ended&&!voice.paused))return;try{voice=new Audio(src);voice.volume=.85;voice.play().catch(()=>{})}catch(e){}};
 const wh=document.createElement("div");wh.id="wh";wh.setAttribute("aria-hidden","true");document.body.appendChild(wh);
 const cut=t=>t.split("").map(c=>c!==" "&&Math.random()<.28?(Math.random()<.5?"\u2588":" "):c).join("");
 const whisper=()=>{
  if(!playing&&!document.hidden&&!$("ov").classList.contains("on")){
-  const sp=document.createElement("span");const t=WH[Math.floor(Math.random()*WH.length)];sp.textContent=t;wh.appendChild(sp);
+  const sp=document.createElement("span");const t=WH[Math.floor(Math.random()*WH.length)];sp.textContent=t;wh.appendChild(sp);if(WK[t])say(WK[t]);
   const mw=Math.max(0,innerWidth-sp.offsetWidth-16);sp.style.left=(8+Math.random()*mw)+"px";sp.style.top=(8+Math.random()*80)+"vh";
   setTimeout(()=>{sp.textContent=cut(t)},700+Math.random()*500);
   setTimeout(()=>{sp.textContent=cut(sp.textContent)},1600);
