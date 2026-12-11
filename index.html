@@ -216,8 +216,25 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 $("txb").innerHTML=TX.map(x=>`<tr><td>${x.n}</td><td class="${x.u?'nm':'no'}">${esc(x.t)}</td><td class="${x.u?'ok':'no'}">${esc(x.s)}</td><td>${esc(x.to)}</td><td>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">receive &gt;&gt;</a>`:'<span class="no">[waiting]</span>'}</td></tr>`).join("");
 
-/* live player, only where the archive is self-hosted */
-if(/github\.io$/.test(location.hostname)){$("emb").innerHTML=`<p class="px" style="color:var(--t);margin:14px 0 6px">&gt; live feed // transmission 01</p><iframe title="SAYONARA" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" style="border:1px solid #1f3332;filter:grayscale(.3) hue-rotate(140deg)" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(SC)}&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false"></iframe>`;$("pbn").textContent="// signal unstable. if the feed is silent, receive it outside."}
+/* hidden transmission: plays in the background, only where the archive is self-hosted */
+if(/github\.io$/.test(location.hostname)){
+ const ifr=document.createElement("iframe");ifr.title="";ifr.allow="autoplay";ifr.setAttribute("aria-hidden","true");ifr.tabIndex=-1;
+ ifr.style.cssText="position:fixed;left:-9999px;top:0;width:300px;height:166px;border:0;opacity:0;pointer-events:none";
+ ifr.src="https://w.soundcloud.com/player/?url="+encodeURIComponent(SC)+"&auto_play=false&visual=false";
+ document.body.appendChild(ifr);
+ const api=document.createElement("script");api.src="https://w.soundcloud.com/player/api.js";
+ api.onload=()=>{
+  const w=window.SC.Widget(ifr);let ready=false,on=false,started=false,st=0;
+  w.bind(window.SC.Widget.Events.READY,()=>{ready=true});
+  w.bind(window.SC.Widget.Events.FINISH,()=>{w.seekTo(0);w.play()});
+  const fade=()=>{let v=0;w.setVolume(0);const t=setInterval(()=>{v+=4;w.setVolume(Math.min(v,70));if(v>=70)clearInterval(t)},250)};
+  const start=()=>{if(started||!ready)return;started=true;st=Date.now();on=true;w.play();fade();$("sig").textContent="SHE IS SINGING"};
+  ["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,start,{passive:true}));
+  document.querySelector(".mon").addEventListener("click",()=>{if(!started||Date.now()-st<700)return;on=!on;on?w.play():w.pause();$("sig").textContent=on?"SHE IS SINGING":"SIGNAL LOST"});
+ };
+ document.head.appendChild(api);
+ $("pbn").textContent="// the transmission is already playing. you just can't see where it comes from.";
+}
 
 /* clock: always slightly wrong */
 const ck=()=>{const d=new Date();d.setMinutes(d.getMinutes()-39);$("clock").textContent=d.toTimeString().slice(0,8)+" (-39)"};ck();setInterval(ck,1000);
