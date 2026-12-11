@@ -231,11 +231,15 @@ const SC="https://soundcloud.com/unit39/sayonara";
 const TX=[
  {n:"01",t:"SAYONARA",s:"RECOVERED",to:"████████",u:SC},
  {n:"02",t:"██████",s:"SIGNAL NOT FOUND",to:"████",u:""},
- {n:"03",t:"█████████",s:"NOT YET WRITTEN",to:"?",u:""}
+ {n:"??",t:"█████████",s:"COUNT UNKNOWN",to:"?",u:""}
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 $("txb").innerHTML=TX.map(x=>`<tr><td>${x.n}</td><td class="${x.u?'nm':'no'}">${esc(x.t)}</td><td class="${x.u?'ok':'no'}">${esc(x.s)}</td><td>${esc(x.to)}</td><td>${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">receive &gt;&gt;</a>`:'<span class="no">[waiting]</span>'}</td></tr>`).join("");
+
+/* she does not know how many are left */
+{const c=[...$("txb").querySelectorAll("tr")].pop().cells[0];const N=["03","04","05","??","0\u2588","06","??","07","\u2588\u2588","1?","??"];
+ const f=()=>{c.textContent=Math.random()<.55?"??":N[Math.floor(Math.random()*N.length)];setTimeout(f,250+Math.random()*1400)};f()}
 
 /* hidden transmission: plays in the background, only where the archive is self-hosted */
 const pb=$("pb");let playing=false;
