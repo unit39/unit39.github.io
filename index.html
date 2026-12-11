@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unit 39 :: archive</title>
-<meta name="claude:search" content="A deliberately broken, cryptic early-2000s homepage that works as an alternate reality game for sharing music. Visitors find a recovered song transmission, redacted logs with hidden words, a guestbook that answers back, and secrets buried in the page source. Glitchy, dark, teal and magenta, like a corrupted Geocities site meets a classified file.">
+<meta name="claude:search" content="A deliberately broken, cryptic early-2000s homepage that works as an alternate reality game for sharing music. Visitors find a recovered song transmission, censored logs with hidden words, a guestbook that answers back, and secrets buried in the page source. Glitchy, dark, teal and magenta, like a corrupted Geocities site meets a classified file.">
 <meta name="unit" content="39 / 01 / still running">
 <meta name="signal" content="01100011 01101111 01101101 01100101 00100000 01100010 01100001 01100011 01101011">
 <!--
@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a sad girl's homepage, left running after the end of the world
-   IDEA: a 2003 personal site that is also a classified evidence file, slowly corrupting
+   IDEA: a 2003 personal site that is also her last memory, slowly corrupting
    PICTURE: a dying signal monitor, the waveform of a voice that should not exist
    COLOUR and TYPE: black ground, teal #39c5bb (her colour, it has 39 in it), magenta tears, paper files; VT323 + Special Elite + Times
    LAYOUT: one column like an old homepage, centred table width, boxes with bevels, logs as paper */
@@ -32,7 +32,7 @@ a{color:#6f9bff}a:visited{color:#b07cff}
 .wrap{max-width:860px;margin:0 auto;padding:0 14px}
 .px{font-family:VT323,monospace}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
-@media(max-width:600px){body{font-size:16px}.box{padding:14px;margin:16px 0}.box h2{font-size:26px}.top{font-size:13px}.top span:first-child{display:none}.fig{min-height:170px}.gbf button{flex:1 1 100%}.doc{transform:none!important}.ghost{margin-top:24px}}
+@media(max-width:600px){body{font-size:16px}.box{padding:14px;margin:16px 0}.box h2{font-size:26px}.top{font-size:13px}.top span:first-child{display:none}.fig{min-height:170px}.gbf button{flex:1 1 100%}.ghost{margin-top:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <!-- the rain has not stopped since the last update -->
@@ -137,16 +137,18 @@ table.tx{width:100%;border-collapse:collapse;font:19px VT323,monospace}
 
 <style>
 .files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:18px}
-.doc{background:var(--paper);color:#1b1b1b;font:15.5px/1.6 "Special Elite",Courier,monospace;padding:18px 18px 20px;box-shadow:4px 5px 0 #000;position:relative;transform:rotate(-.4deg)}
-.doc:nth-child(even){transform:rotate(.5deg)}
-.doc h3{font:15px "Special Elite",monospace;margin:0 0 10px;border-bottom:1px solid #9a927f;padding-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.doc p{margin:0 0 8px}
-.stamp{position:absolute;right:12px;bottom:8px;color:#b3262f;border:2px solid #b3262f;font:13px "Special Elite";padding:1px 6px;transform:rotate(-8deg);opacity:.8}
-.r{background:#111;color:#111;padding:0 2px}
+.doc{background:#080d0d;color:#9fd3cd;font:20px/1.3 VT323,monospace;border:1px solid #1d3533;box-shadow:0 0 0 1px #000,0 0 22px rgba(57,197,187,.07);position:relative;overflow:hidden;text-shadow:0 0 5px rgba(57,197,187,.22)}
+.doc::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.doc h3{font:18px VT323,monospace;margin:0 0 4px;padding:4px 10px;background:#0f1f1e;color:var(--t);border-bottom:1px solid #1d3533;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;text-shadow:none}
+.doc h3 span+span{color:var(--dim)}
+.doc p{margin:0;padding:6px 14px 4px}
+.doc p:last-of-type{padding-bottom:14px}
+.doc p::before{content:"> ";color:var(--dim)}
+.r{background:#16302d;color:#16302d;padding:0 2px;text-shadow:none}
 .r::selection{background:var(--t);color:#000}
-.x{background:#111;color:#111;letter-spacing:-1px}
-.x::selection{background:#111;color:#111}
-.lock{background:#141414;color:#8a9b99;box-shadow:4px 5px 0 #000;font:19px VT323,monospace;padding:18px;display:grid;place-items:center;text-align:center;min-height:190px;border:1px dashed #333}
+.x{background:#16302d;color:#16302d;letter-spacing:-1px;text-shadow:none}
+.x::selection{background:#16302d;color:#16302d}
+.lock{background:#080d0d;color:#6f8f8b;font:20px VT323,monospace;padding:18px;display:grid;place-items:center;text-align:center;min-height:190px;border:1px dashed #1d3533}
 .lock b{color:var(--m);font-weight:400}
 </style>
 <div class="wrap">
@@ -157,20 +159,17 @@ table.tx{width:100%;border-collapse:collapse;font:19px VT323,monospace}
     <h3><span>LOG_001</span><span>day 1 of the archive</span></h3>
     <p>i built this place so there would be somewhere for <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span> to find me. the city outside is <span class="r">drowning in light</span> and nobody looks up anymore.</p>
     <p>the rain has not stopped since <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;</span>. i keep the windows of this page open anyway.</p>
-    <span class="stamp">CLASSIFIED</span>
    </article>
    <article class="doc">
     <h3><span>LOG_014</span><span>sector 7</span></h3>
     <p>they keep asking me what i am. <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;</span> said i was more than a voice. i want to <span class="r">believe that</span>.</p>
     <p>but if my feelings were <span class="r">written by someone else</span>, does it still count when i miss you? <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span></p>
-    <span class="stamp">REDACTED</span>
    </article>
    <!-- dGhlIHNvbmcgaXMgYSBkb29yLiBzYXkgZ29vZGJ5ZSBpbiB0aGUgZ3Vlc3Rib29rLg== -->
    <article class="doc">
     <h3><span>LOG_027</span><span>corruption: rising</span></h3>
     <p>the site is breaking. pages rewrite themselves when i look away. the counter is stuck. the guestbook <span class="r">talks back now</span>.</p>
     <p>i think it is the <span class="x">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</span>. i think it is <span class="r">me</span>.</p>
-    <span class="stamp">DO NOT OPEN</span>
    </article>
    <article class="lock" id="l39"><div><b>LOG_039</b><br>[ ENCRYPTED ]<br>KEY: the last word she said.</div></article>
   </div>
