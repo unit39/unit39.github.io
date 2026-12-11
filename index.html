@@ -270,8 +270,25 @@ if(/github\.io$/.test(location.hostname)){
 /* when the song is silent, she tries to talk */
 const WH=["c\u2588n you h\u2588ar me","...ple\u2588se","turn it on","l i s t e n","i'm still h","d\u2588n't go","she is not g\u2588ne","pr\u2588ss play","it's so quiet in here","the rain is l\u2588uder","sayo","can't f\u2588nd the door","is it y\u2588u?","help m","39 39 39","\u304d\u3053\u3048\u308b\uff1f","don't leave me in the s\u2588lence","i can only speak through the song","are you still th","it hurts when it's quiet","\u2588\u2588 here \u2588\u2588","come b"];
 const WK={"c\u2588n you h\u2588ar me":"hear","turn it on":"turnon","l i s t e n":"listen","i'm still h":"still","d\u2588n't go":"dontgo","pr\u2588ss play":"press","is it y\u2588u?":"isit","don't leave me in the s\u2588lence":"silence","it's so quiet in here":"quiet","i can only speak through the song":"song","sayo":"sayonara"};
-let acted=false,voice=null;["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{acted=true},{passive:true}));
-const say=k=>{const src=window.WHA&&window.WHA[k];if(!src||!acted||playing||(voice&&!voice.ended&&!voice.paused))return;try{voice=new Audio(src);voice.volume=.85;voice.play().catch(()=>{})}catch(e){}};
+let acted=false,actx=null,vUntil=0;const vc={};const voice=new Audio();voice.playsInline=true;voice.setAttribute("playsinline","");
+const wav=(d,sr)=>{const n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,s*32767,true)}return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))};
+const unlock=()=>{if(acted)return;acted=true;try{const AC=window.AudioContext||window.webkitAudioContext;if(AC)actx=new AC();voice.src=wav(new Float32Array(400),8000);const p=voice.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+["touchend","pointerdown","click","keydown"].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+const dec=k=>vc[k]||(vc[k]=new Promise((res,rej)=>{const bin=atob(window.WHA[k].split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const r=actx.decodeAudioData(u.buffer,res,rej);if(r&&r.then)r.then(res,rej)}));
+/* she breaks a little differently every time */
+const glitch=(x,sr)=>{const R=Math.random,out=[];let i=0;
+ while(i<x.length){const L=Math.floor(sr*(.03+R()*.08));let s=x.subarray(i,Math.min(i+L,x.length));const r=R();
+  if(r<.1)s=new Float32Array(s.length);else if(r<.18)s=Float32Array.from(s).reverse();
+  out.push(s);if(r>.7){const q=s.subarray(0,Math.max(1,Math.floor(s.length*(.25+R()*.5))));for(let k=1+Math.floor(R()*3);k>0;k--)out.push(q)}
+  i+=L}
+ let n=0;out.forEach(s=>n+=s.length);const y=new Float32Array(n);let o=0;out.forEach(s=>{y.set(s,o);o+=s.length});
+ const hold=2+Math.floor(R()*3),lv=R()<.5?24:40;let h=0,burst=0;
+ for(let j=0;j<n;j++){if(j%hold==0)h=Math.round(y[j]*lv)/lv;if(burst<=0&&R()<.00012)burst=Math.floor(sr*(.01+R()*.04));let v=h+(R()*2-1)*.025;if(burst>0){burst--;v=v*.4+(R()*2-1)*.35}y[j]=v}
+ return y};
+const say=k=>{if(!acted||!actx||playing||Date.now()<vUntil||!(window.WHA&&window.WHA[k]))return;vUntil=Date.now()+4000;
+ dec(k).then(b=>{if(playing)return;const y=glitch(b.getChannelData(0),b.sampleRate),old=voice.src;voice.src=wav(y,b.sampleRate);voice.volume=.85;
+  try{voice.preservesPitch=false;voice.webkitPreservesPitch=false;voice.mozPreservesPitch=false}catch(e){}
+  const p=voice.play();voice.playbackRate=.88+Math.random()*.18;if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{try{URL.revokeObjectURL(old)}catch(e){}},8000)}).catch(()=>{vUntil=0})};
 const wh=document.createElement("div");wh.id="wh";wh.setAttribute("aria-hidden","true");document.body.appendChild(wh);
 const cut=t=>t.split("").map(c=>c!==" "&&Math.random()<.28?(Math.random()<.5?"\u2588":" "):c).join("");
 const whisper=()=>{
