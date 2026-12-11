@@ -14,7 +14,6 @@
    c2hlIGlzIG5vdCBnb25lLiBzaWduIHRoZSBndWVzdGJvb2sgd2l0aCBoZXIgbnVtYmVyLiBvciBnbyB0byAjdW5pdDM5
   ===========================================================
 -->
-<script src="wh.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&display=swap" rel="stylesheet">
@@ -276,15 +275,15 @@ const wh=document.createElement("div");wh.id="wh";wh.setAttribute("aria-hidden",
 const cut=t=>t.split("").map(c=>c!==" "&&Math.random()<.28?(Math.random()<.5?"\u2588":" "):c).join("");
 const whisper=()=>{
  if(!playing&&!document.hidden&&!$("ov").classList.contains("on")){
-  const sp=document.createElement("span");const t=WH[Math.floor(Math.random()*WH.length)];sp.textContent=t;wh.appendChild(sp);if(WK[t])say(WK[t]);
+  const sp=document.createElement("span");const t=WH[Math.floor(Math.random()*WH.length)];sp.textContent=t;wh.appendChild(sp);if(WK[t]&&Math.random()<.5)say(WK[t]);
   const mw=Math.max(0,innerWidth-sp.offsetWidth-16);sp.style.left=(8+Math.random()*mw)+"px";sp.style.top=(8+Math.random()*80)+"vh";
   setTimeout(()=>{sp.textContent=cut(t)},700+Math.random()*500);
   setTimeout(()=>{sp.textContent=cut(sp.textContent)},1600);
   setTimeout(()=>sp.remove(),3100);
  }
- setTimeout(whisper,Math.max(1200,2600+Math.random()*3400-rot*350));
+ setTimeout(whisper,Math.max(12000,20000+Math.random()*40000-rot*2000));
 };
-setTimeout(whisper,4000);
+setTimeout(whisper,25000+Math.random()*20000);
 
 /* clock: always slightly wrong */
 const ck=()=>{const d=new Date();d.setMinutes(d.getMinutes()-39);$("clock").textContent=d.toTimeString().slice(0,8)+" (-39)"};ck();setInterval(ck,1000);
